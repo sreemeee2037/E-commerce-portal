@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>E-Shop Prototype</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ass3.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="brand">E-Shop</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="btnWishlist" class="icon-btn" title="Wishlist">❤ <span id="wishCount">0</span></button>
+        <button id="btnOrders" class="icon-btn" title="Orders">🛒 <span id="orderCount">0</span></button>
+        <button id="btnLogin" class="btn primary">Login</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <h1>Welcome to E‑Shop</h1>
+        <p>Browse curated products, save favorites, and checkout quickly.</p>
+        <a href="#products" class="btn cta">Shop Now</a>
+      </div>
+    </section>
+
+    <section id="products" class="section products-section">
+      <div class="container">
+        <h2>Products</h2>
+        <div id="productGrid" class="product-grid" aria-live="polite">
+          <!-- Products rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section id="user-panels" class="section panels">
+      <div class="container panels-grid">
+        <aside class="panel">
+          <h3>Your Wishlist</h3>
+          <ul id="wishlist" class="list"></ul>
+        </aside>
+
+        <aside class="panel">
+          <h3>Your Orders</h3>
+          <ul id="orders" class="list"></ul>
+        </aside>
+
+        <aside class="panel">
+          <h3>Customer Care / Reporting</h3>
+          <form id="reportForm" class="report-form">
+            <label for="issueType">Issue type</label>
+            <select id="issueType" required>
+              <option value="">Select</option>
+              <option>Order Issue</option>
+              <option>Product Issue</option>
+              <option>Payment Issue</option>
+              <option>Other</option>
+            </select>
+            <label for="issueMsg">Message</label>
+            <textarea id="issueMsg" rows="3" placeholder="Describe your issue" required></textarea>
+            <button type="submit" class="btn">Submit Report</button>
+            <p id="reportSuccess" class="muted" style="display:none">Report submitted (demo)</p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="reviews" class="section reviews">
+      <div class="container">
+        <h2>Comments & Reviews</h2>
+        <form id="reviewForm" class="review-form">
+          <input id="revName" placeholder="Your name" required>
+          <textarea id="revText" rows="3" placeholder="Write a review..." required></textarea>
+          <button class="btn" type="submit">Post Review</button>
+        </form>
+        <ul id="reviewsList" class="reviews-list"></ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="container">
+        <h2>Contact Us</h2>
+        <form id="contactForm" class="contact-form">
+          <div class="row">
+            <div class="form-group">
+              <label for="cname">Name</label>
+              <input id="cname" type="text" required>
+            </div>
+            <div class="form-group">
+              <label for="cemail">Email</label>
+              <input id="cemail" type="email" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cmsg">Message</label>
+            <textarea id="cmsg" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn primary">Send Message</button>
+          <p id="contactSuccess" class="muted" style="display:none">Thanks — we'll be in touch (demo).</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="container">
+        <h2>About Us</h2>
+        <p>This prototype demonstrates a front-end E-commerce portal with registration/login validation, wishlist, orders listing, reviews, and reporting options. It's a client-side demo intended for design and testing.</p>
+      </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay" hidden></div>
+
+    <div id="authModal" class="modal" role="dialog" aria-modal="true" hidden>
+      <div class="modal-content">
+        <button class="modal-close" id="closeAuth">✕</button>
+        <div class="auth-tabs">
+          <button id="tabLogin" class="tab active">Login</button>
+          <button id="tabRegister" class="tab">Register</button>
+        </div>
+        <div class="auth-forms">
+          <form id="loginForm" class="auth-form">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" required>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" minlength="6" required>
+            <button class="btn primary" type="submit">Login</button>
+            <p id="loginMsg" class="muted"></p>
+          </form>
+
+          <form id="registerForm" class="auth-form hidden">
+            <label for="regName">Full name</label>
+            <input id="regName" type="text" required>
+            <label for="regEmail">Email</label>
+            <input id="regEmail" type="email" required>
+            <label for="regPassword">Password</label>
+            <input id="regPassword" type="password" minlength="6" required>
+            <label for="regConfirm">Confirm password</label>
+            <input id="regConfirm" type="password" minlength="6" required>
+            <button class="btn primary" type="submit">Register</button>
+            <p id="regMsg" class="muted"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <template id="
